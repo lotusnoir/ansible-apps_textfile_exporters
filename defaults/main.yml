@@ -5,18 +5,28 @@ textfile_exporters_urls: []
 #  - "https://github.com/prometheus-community/node-exporter-textfile-collector-scripts.git"
 #  - "https://github.com/lotusnoir/prometheus-textfile_exporters.git"
 
+# Folders of the controller, without git: added to the repositories, and used last
+textfile_exporters_local_files: []
+#  - "~/Downloads/shared-files/textfile_exporters"
+
+# RedHat only: repository with the Perl dependencies, "" to keep those of the host
+textfile_exporters_crb_url: >-
+  {{ ('https://vault.centos.org/8-stream/PowerTools/' if ansible_facts.distribution_major_version == '8'
+      else 'https://mirror.stream.centos.org/' ~ ansible_facts.distribution_major_version ~ '-stream/CRB/')
+     ~ ansible_facts.architecture ~ '/os/' }}
+textfile_exporters_crb_key_url: "https://www.centos.org/keys/RPM-GPG-KEY-CentOS-Official-SHA256"
+
 textfile_exporters_install: "/opt/prometheus_textfile_exporters"
 
 textfile_exporters_content: []
 #  - name: "{{ textfile_exporters_install }}/vsphere_vm_attributes.sh"
-#    after: "#!/bin/bash"
+#    after: "#!/usr/bin/env bash"
+#    mode: "0700"  # default 0755, readable by every user
 #    content: |
-#      VSPHERE_URL="https://vcenter.xxxx.xxx"
+#      USE_VAULT="false"
+#      VSPHERE_SERVER="vcenter.xxxx.xxx"
 #      VSPHERE_USER="xxxxxxxxxxx"
-#      VSPHERE_PWD="xxxxxxxxxxx"
-#      VSPHERE_TEMPFILE_COOKIE="/tmp/cookie"
-#      METRIC_NAME="vsphere_vm_attributes"
-#      OUTPUT_FILE="/var/lib/node_exporter/vsphere_vm_attributes.prom"
+#      VSPHERE_PASS="xxxxxxxxxxx"
 
 textfile_exporter_cron: []
 # - name: "Check if sssd is properly working every 5min"
