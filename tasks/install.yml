@@ -17,7 +17,7 @@
       [centos-crb]
       name=CentOS {{ ansible_facts.distribution_major_version }} CRB - {{ ansible_facts.architecture }}
       baseurl={{ textfile_exporters_crb_url }}
-      enabled=1
+      enabled=0
       gpgcheck=1
       gpgkey={{ textfile_exporters_crb_key_url }}
     owner: root
@@ -45,6 +45,8 @@
   ansible.builtin.package:
     name: "{{ __textfile_exporters_requirements }}"
     state: present
+    # The CentOS repository must not be used for the updates of a RedHat host
+    enablerepo: "{{ 'centos-crb' if ansible_facts.distribution == 'RedHat' and textfile_exporters_crb_url | length > 0 else omit }}"
   register: __pkg_result
   retries: 12
   delay: 10
@@ -64,7 +66,10 @@
     - deploy
 
 - name: "Deploy scripts tasks"
-  ansible.builtin.include_tasks: deploy_scripts.yml
+  ansible.builtin.include_tasks:
+    file: deploy_scripts.yml
+    apply:
+      tags: [deploy, scripts]
   when: textfile_exporters_urls | length > 0 or textfile_exporters_local_files | length > 0
   tags:
     - deploy

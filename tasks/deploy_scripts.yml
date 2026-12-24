@@ -19,13 +19,16 @@
       changed_when: false
       check_mode: false
 
+    - name: "Share the repositories of the host"
+      ansible.builtin.set_fact:
+        __textfile_exporters_host_urls: "{{ textfile_exporters_urls }}"
+
+    # Once for all the hosts, which can have different lists
     - name: "Checkout textfile exporter repositories locally"
       ansible.builtin.git:
         repo: "{{ item }}"
-        dest: "{{ __textfile_exporters_tmp.path }}/git/{{ __index }}"
-      loop: "{{ textfile_exporters_urls }}"
-      loop_control:
-        index_var: __index
+        dest: "{{ __textfile_exporters_tmp.path }}/git/{{ item | hash('sha1') }}"
+      loop: "{{ ansible_play_hosts | map('extract', hostvars, '__textfile_exporters_host_urls') | select('defined') | flatten | unique }}"
       register: __textfile_exporters_git
       retries: 12
       delay: 10
@@ -55,7 +58,7 @@
       loop_control:
         label: "{{ item | basename }}"
       vars:
-        __repositories: "{{ range(textfile_exporters_urls | length) | map('regex_replace', '^', __textfile_exporters_tmp.path ~ '/git/') | list }}"
+        __repositories: "{{ textfile_exporters_urls | map('hash', 'sha1') | map('regex_replace', '^', __textfile_exporters_tmp.path ~ '/git/') | list }}"
       delegate_to: localhost
       become: false
       changed_when: false
