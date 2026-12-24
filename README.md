@@ -33,6 +33,29 @@ Installs the packages needed by the scripts (cron, moreutils, the prometheus cli
 | OracleLinux | 8, 9, 10 |
 | RedHat | 8, 9, 10 |
 
+## Benchmark
+
+Mean time spent in the role during its CI tests, in a container. The second run has nothing to change.
+
+| Distribution | First run | Second run | Tests |
+|--------------|----------:|-----------:|------:|
+| debian11 | 115.5 s | 103.7 s | 1 |
+| debian12 | 109.2 s | 100.7 s | 1 |
+| debian13 | 118.3 s | 108.0 s | 1 |
+| oraclelinux10 | 45.3 s | 25.3 s | 1 |
+| oraclelinux8 | 238.0 s | 79.5 s | 1 |
+| oraclelinux9 | 172.8 s | 102.1 s | 1 |
+| redhat10 | 70.7 s | 27.1 s | 1 |
+| redhat8 | 167.1 s | 100.1 s | 1 |
+| redhat9 | 127.9 s | 97.6 s | 1 |
+| rocky10 | 108.8 s | 19.7 s | 1 |
+| rocky8 | 170.7 s | 103.6 s | 1 |
+| rocky9 | 194.1 s | 86.2 s | 1 |
+| ubuntu22 | 134.4 s | 117.0 s | 1 |
+| ubuntu24 | 127.3 s | 111.2 s | 1 |
+| ubuntu26 | 137.1 s | 123.2 s | 1 |
+| **Mean** | **135.8 s** | **87.0 s** | 15 |
+
 ## Role variables
 
 See [variables](/defaults/main.yml) for the full list with raw defaults.
